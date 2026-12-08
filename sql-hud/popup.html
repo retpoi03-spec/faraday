@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>SQL HUD</title>
+  <style>
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      width: 260px;
+      padding: 14px;
+      font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: #555;
+      background: #fafafa;
+    }
+    @media (prefers-color-scheme: dark) {
+      body { color: #aaa; background: #1b1b1b; }
+      input, select { color: #ccc; background: #242424; border-color: #333; }
+      .hint { border-color: #2c2c2c; }
+    }
+    .row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    label { display: block; margin-bottom: 4px; opacity: 0.7; }
+    .field { margin-bottom: 12px; }
+    select, input[type="password"], input[type="text"] {
+      width: 100%;
+      padding: 5px 6px;
+      font: inherit;
+      color: #333;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      outline: none;
+    }
+    select:focus, input:focus { border-color: #999; }
+    .switch { position: relative; width: 30px; height: 16px; flex: none; }
+    .switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+    .slider {
+      position: absolute; inset: 0; cursor: pointer;
+      background: #ccc; border-radius: 16px; transition: background 0.15s;
+    }
+    .slider::before {
+      content: ""; position: absolute; left: 2px; top: 2px;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: #fff; transition: transform 0.15s;
+    }
+    .switch input:checked + .slider { background: #6a6a6a; }
+    .switch input:checked + .slider::before { transform: translateX(14px); }
+    .key-row { display: flex; gap: 4px; }
+    .key-row input { flex: 1; }
+    .key-row button {
+      font: inherit; padding: 0 8px; border: 1px solid #ddd; border-radius: 4px;
+      background: transparent; color: inherit; cursor: pointer;
+    }
+    .hint { border-top: 1px solid #e6e6e6; padding-top: 10px; opacity: 0.75; }
+    .hint div { display: flex; justify-content: space-between; gap: 8px; }
+    kbd { font: inherit; opacity: 0.9; }
+    #saved { height: 14px; margin-top: -6px; margin-bottom: 6px; font-size: 11px; opacity: 0.6; }
+  </style>
+</head>
+<body>
+  <div class="row">
+    <span id="stateLabel">Enabled</span>
+    <label class="switch" title="Enable / disable">
+      <input type="checkbox" id="enabled" />
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="field">
+    <label for="model">model</label>
+    <select id="model">
+      <option value="gpt-6.2-sol">gpt-6.2-sol</option>
+      <option value="gpt-6.1-terra">gpt-6.1-terra</option>
+      <option value="gpt-6.2-astra">gpt-6.2-astra</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="apiKey">api key</label>
+    <div class="key-row">
+      <input type="password" id="apiKey" placeholder="sk-…" autocomplete="off" spellcheck="false" />
+      <button id="toggleKey" type="button" title="Show / hide">◐</button>
+    </div>
+  </div>
+  <div id="saved"></div>
+
+  <div class="hint">
+    <div><span>select text</span><kbd>auto</kbd></div>
+    <div><span>screenshot</span><kbd id="hotkey">Ctrl+Shift+E</kbd></div>
+    <div><span>screenshot</span><kbd>middle click</kbd></div>
+    <div><span>screenshot</span><kbd>Ctrl + click</kbd></div>
+    <div><span>dismiss</span><kbd>Ctrl / Esc</kbd></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
